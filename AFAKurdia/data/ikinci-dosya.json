@@ -89,7 +89,7 @@
     "category": "Veri & Bilgi Sistemleri",
     "pos": "İsim",
     "etymology": "Latince index (gösterge, işaret, liste)",
-    "summary": "Kurmancî:....; \n Zazakî:......;\n Soranî:.......;\n Farisî:......;\n Îngilizî:.......;\n Tirkî:.....\nBüyük veri kümelerinde aranan kayıtlara tüm veriyi baştan sona taramadan hızlı erişim sağlayan yapılandırma süreci.",
+    "summary": "Kurmancî:....; \n Zazakî:......;\n\n Soranî:.......;\n\n Farisî:......;\n\n Îngilizî:.......;\n\n Tirkî:.....\n\nBüyük veri kümelerinde aranan kayıtlara tüm veriyi baştan sona taramadan hızlı erişim sağlayan yapılandırma süreci.",
     "synonyms": "Dizinleme, anahtarlama",
     "antonyms": "Tam tablo taraması (full scan)",
     "history": "Basılı kitap dizinlerinden başlayıp veritabanı B-ağaçları ve ters indeks (inverted index) yapılarına evrilmiştir.",
