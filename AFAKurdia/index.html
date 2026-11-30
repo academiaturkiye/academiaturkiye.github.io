@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LügâtWiki — Türkçe Sözlük ve Bilgi Platformu</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #fbfaf7;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e1da;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #ccfbf1;
+      --highlight: #fef08a;
+      --highlight-text: #713f12;
+      --shadow: 0 8px 24px rgba(24, 24, 27, 0.06);
+      --radius: 12px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.dark {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1e232c;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2a303c;
+      --accent: #2dd4bf;
+      --accent-hover: #14b8a6;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --highlight: #854d0e;
+      --highlight-text: #fef9c3;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      user-select: none;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    body.dark .brand-badge {
+      color: #0b1312;
+    }
+
+    .search-box {
+      flex: 1 1 320px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 76px 10px 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .search-clear:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+      border-color: var(--muted);
+    }
+
+    .alpha-bar {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 18px 10px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .alpha-btn {
+      min-width: 30px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .alpha-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .alpha-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .layout {
+      max-width: 1380px;
+      margin: 18px auto 48px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 112px;
+    }
+
+    @media (max-width: 920px) {
+      .sidebar {
+        position: static;
+      }
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .content-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .status-bar {
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .entry-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .entry-card {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.14s ease;
+    }
+
+    .entry-card:last-child {
+      border-bottom: none;
+    }
+
+    .entry-card:hover {
+      background: var(--surface-2);
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .entry-title:hover {
+      color: var(--accent);
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .entry-meta {
+      margin-top: 4px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .entry-summary {
+      margin: 10px 0 0;
+      font-size: 0.96rem;
+    }
+
+    .detail-view {
+      padding: 24px;
+    }
+
+    .detail-body {
+      margin-top: 16px;
+      font-size: 1rem;
+    }
+
+    .detail-body h3 {
+      margin: 18px 0 8px;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    .detail-quote {
+      margin: 16px 0;
+      padding: 12px 16px;
+      border-left: 3px solid var(--accent);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+    }
+
+    mark {
+      background: var(--highlight);
+      color: var(--highlight-text);
+      padding: 1px 3px;
+      border-radius: 3px;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px;
+    }
+
+    .empty-state {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" id="homeLink" title="Ana Sayfa">
+        <span class="brand-badge">L</span>
+        <span>LügâtWiki</span>
+      </a>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </span>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Tüm dosyalarda sözcük, kavram, tanım veya köken ara... (/)"
+          autocomplete="off"
+        />
+        <button id="clearSearchBtn" class="search-clear" type="button" title="Aramayı temizle">Temizle</button>
+      </div>
+
+      <div class="top-actions">
+        <button id="themeBtn" class="btn" type="button" title="Aydınlık / Karanlık Mod">Tema</button>
+      </div>
+    </div>
+
+    <nav id="alphaBar" class="alpha-bar" aria-label="Alfabetik indeks"></nav>
+  </header>
+
+  <main class="layout">
+    <aside class="panel sidebar">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div id="totalCountStat" class="stat-num">0</div>
+          <div class="stat-label">Toplam Madde</div>
+        </div>
+        <div class="stat-card">
+          <div id="filteredCountStat" class="stat-num">0</div>
+          <div class="stat-label">Eşleşen Sonuç</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="saveSlotFilter">Kayıt Dosyası / Alanı</label>
+        <select id="saveSlotFilter" class="select"></select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="categoryFilter">Kategori Filtresi</label>
+        <select id="categoryFilter" class="select">
+          <option value="">Tüm Kategoriler</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="sortSelect">Sıralama</label>
+        <select id="sortSelect" class="select">
+          <option value="title-asc">Alfabetik (A → Z)</option>
+          <option value="title-desc">Alfabetik (Z → A)</option>
+          <option value="updated-desc">En Yeni Eklenen / Güncellenen</option>
+        </select>
+      </div>
+    </aside>
+
+    <section class="content-col">
+      <div class="panel status-bar">
+        <div id="statusText">Veritabanı dosyaları yükleniyor...</div>
+        <div id="searchSpeedText"></div>
+      </div>
+
+      <div id="detailContainer"></div>
+      <div id="listContainer" class="entry-list"></div>
+      <div id="paginationContainer" class="pagination"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const DATA_BASE_PATH = "./data/";
+      const MANIFEST_URL = DATA_BASE_PATH + "manifest.json";
+      const THEME_KEY = "lugatwiki_theme_v1";
+      const FALLBACK_SLOTS = ["genel-sozluk", "ikinci-dosya", "ucuncu-dosya"];
+      const PAGE_SIZE = 15;
+      const ALPHABET = ["Tümü", "A", "B", "C", "Ç", "D", "E", "F", "G", "Ğ", "H", "I", "İ", "J", "K", "L", "M", "N", "O", "Ö", "P", "R", "S", "Ş", "T", "U", "Ü", "V", "Y", "Z"];
+
+      let state = {
+        slots: [...FALLBACK_SLOTS],
+        activeSlot: FALLBACK_SLOTS[0],
+        slotMap: {},
+        query: "",
+        category: "",
+        letter: "Tümü",
+        sort: "title-asc",
+        page: 1,
+        selectedId: null,
+        selectedSlot: null,
+        loaded: false
+      };
+
+      const els = {
+        searchInput: document.getElementById("searchInput"),
+        clearSearchBtn: document.getElementById("clearSearchBtn"),
+        themeBtn: document.getElementById("themeBtn"),
+        homeLink: document.getElementById("homeLink"),
+        alphaBar: document.getElementById("alphaBar"),
+        totalCountStat: document.getElementById("totalCountStat"),
+        filteredCountStat: document.getElementById("filteredCountStat"),
+        saveSlotFilter: document.getElementById("saveSlotFilter"),
+        categoryFilter: document.getElementById("categoryFilter"),
+        sortSelect: document.getElementById("sortSelect"),
+        statusText: document.getElementById("statusText"),
+        searchSpeedText: document.getElementById("searchSpeedText"),
+        detailContainer: document.getElementById("detailContainer"),
+        listContainer: document.getElementById("listContainer"),
+        paginationContainer: document.getElementById("paginationContainer")
+      };
+
+      function sanitizeSlotName(name) {
+        return String(name || "")
+          .trim()
+          .toLowerCase()
+          .replace(/\.json$/i, "")
+          .replace(/[^a-z0-9çğıöşü_-]+/gi, "-")
+          .replace(/^-+|-+$/g, "");
+      }
+
+      function normalizeEntry(raw) {
+        return {
+          id: raw.id || ("id-" + Math.random().toString(36).slice(2, 10)),
+          title: String(raw.title || "").trim(),
+          category: String(raw.category || "Genel").trim() || "Genel",
+          pos: String(raw.pos || "").trim(),
+          etymology: String(raw.etymology || "").trim(),
+          summary: String(raw.summary || "").trim(),
+          body: String(raw.body || "").trim(),
+          example: String(raw.example || "").trim(),
+          tags: Array.isArray(raw.tags)
+            ? raw.tags.map((t) => String(t).trim()).filter(Boolean)
+            : String(raw.tags || "")
+                .split(",")
+                .map((t) => t.trim())
+                .filter(Boolean),
+          updatedAt: raw.updatedAt || ""
+        };
+      }
+
+      function getActiveEntries() {
+        return state.slotMap[state.activeSlot] || [];
+      }
+
+      function getAllEntriesAcrossSlots() {
+        const combined = [];
+        for (const slotName of state.slots) {
+          const items = state.slotMap[slotName] || [];
+          for (const item of items) {
+            combined.push({ ...item, _slot: slotName });
+          }
+        }
+        return combined;
+      }
+
+      function renderSlotSelectors() {
+        els.saveSlotFilter.innerHTML = state.slots
+          .map((s) => `<option value="${escapeHtml(s)}" ${s === state.activeSlot ? "selected" : ""}>Dosya: ${escapeHtml(s)}</option>`)
+          .join("");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function highlightText(text, q) {
+        const safe = escapeHtml(text);
+        if (!q) return safe;
+        const escapedQuery = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        if (!escapedQuery) return safe;
+        const regex = new RegExp(`(${escapedQuery})`, "gi");
+        return safe.replace(regex, "<mark>$1</mark>");
+      }
+
+      function renderFormattedBody(body, q) {
+        if (!body) return "";
+        return body
+          .split(/\n+/)
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .map((line) => {
+            if (line.startsWith("## ")) {
+              return `<h3>${highlightText(line.slice(3), q)}</h3>`;
+            }
+            return `<p>${highlightText(line, q)}</p>`;
+          })
+          .join("");
+      }
+
+      function trLocaleCompare(a, b) {
+        return a.localeCompare(b, "tr", { sensitivity: "base" });
+      }
+
+      function startsWithLetter(title, letter) {
+        if (!letter || letter === "Tümü") return true;
+        const first = title.trim().charAt(0);
+        return first.toLocaleUpperCase("tr") === letter.toLocaleUpperCase("tr");
+      }
+
+      function getFilteredEntries() {
+        const q = state.query.trim().toLocaleLowerCase("tr");
+        const cat = state.category;
+        const letter = state.letter;
+
+        const sourcePool = q
+          ? getAllEntriesAcrossSlots()
+          : getActiveEntries().map((item) => ({ ...item, _slot: state.activeSlot }));
+
+        const filtered = sourcePool.filter((item) => {
+          if (cat && item.category !== cat) return false;
+          if (!startsWithLetter(item.title, letter)) return false;
+          if (!q) return true;
+
+          const haystack = [
+            item.title,
+            item.category,
+            item.pos,
+            item.etymology,
+            item.summary,
+            item.body,
+            item.example,
+            (item.tags || []).join(" ")
+          ]
+            .join(" ")
+            .toLocaleLowerCase("tr");
+
+          return haystack.includes(q);
+        });
+
+        filtered.sort((a, b) => {
+          if (state.sort === "title-desc") return trLocaleCompare(b.title, a.title);
+          if (state.sort === "updated-desc") return String(b.updatedAt).localeCompare(String(a.updatedAt));
+          return trLocaleCompare(a.title, b.title);
+        });
+
+        return filtered;
+      }
+
+      function updateCategoryOptions() {
+        const current = state.category;
+        const pool = state.query.trim() ? getAllEntriesAcrossSlots() : getActiveEntries();
+        const cats = Array.from(new Set(pool.map((e) => e.category).filter(Boolean))).sort(trLocaleCompare);
+        els.categoryFilter.innerHTML = `<option value="">Tüm Kategoriler</option>` +
+          cats.map((c) => `<option value="${escapeHtml(c)}" ${c === current ? "selected" : ""}>${escapeHtml(c)}</option>`).join("");
+      }
+
+      function renderAlphaBar() {
+        els.alphaBar.innerHTML = ALPHABET.map((ch) => {
+          const active = state.letter === ch ? "active" : "";
+          return `<button type="button" class="alpha-btn ${active}" data-letter="${escapeHtml(ch)}">${escapeHtml(ch)}</button>`;
+        }).join("");
+      }
+
+      function findEntryByIdAndSlot(id, slotName) {
+        if (slotName) {
+          const list = state.slotMap[slotName] || [];
+          const found = list.find((e) => e.id === id);
+          if (found) return { entry: found, slot: slotName };
+        }
+        for (const s of state.slots) {
+          const list = state.slotMap[s] || [];
+          const found = list.find((e) => e.id === id);
+          if (found) return { entry: found, slot: s };
+        }
+        return null;
+      }
+
+      function renderDetail() {
+        if (!state.selectedId) {
+          els.detailContainer.innerHTML = "";
+          return;
+        }
+        const resolved = findEntryByIdAndSlot(state.selectedId, state.selectedSlot);
+        if (!resolved) {
+          state.selectedId = null;
+          state.selectedSlot = null;
+          els.detailContainer.innerHTML = "";
+          return;
+        }
+
+        const { entry, slot } = resolved;
+        const q = state.query.trim();
+
+        els.detailContainer.innerHTML = `
+          <article class="panel detail-view">
+            <div class="entry-top">
+              <div>
+                <button type="button" class="btn" id="backToListBtn" style="margin-bottom: 10px;">← Listeye Dön</button>
+                <h1 class="entry-title" style="font-size: 1.8rem; cursor: default;">${highlightText(entry.title, q)}</h1>
+                <div class="entry-meta">
+                  ${entry.pos ? `<strong>Tür:</strong> ${highlightText(entry.pos, q)} · ` : ""}
+                  ${entry.etymology ? `<strong>Köken:</strong> ${highlightText(entry.etymology, q)}` : ""}
+                </div>
+              </div>
+              <div class="badges">
+                <span class="badge">${escapeHtml(slot)}</span>
+                <span class="badge badge-accent">${escapeHtml(entry.category)}</span>
+              </div>
+            </div>
+
+            <p class="entry-summary" style="font-size: 1.05rem;">${highlightText(entry.summary, q)}</p>
+
+            <div class="detail-body">${renderFormattedBody(entry.body, q)}</div>
+
+            ${
+              entry.example
+                ? `<div class="detail-quote">“${highlightText(entry.example, q)}”</div>`
+                : ""
+            }
+          </article>
+        `;
+
+        document.getElementById("backToListBtn")?.addEventListener("click", () => {
+          state.selectedId = null;
+          state.selectedSlot = null;
+          render();
+        });
+      }
+
+      function render() {
+        const t0 = performance.now();
+        renderSlotSelectors();
+        updateCategoryOptions();
+        renderAlphaBar();
+
+        const isGlobalSearch = Boolean(state.query.trim());
+        const filtered = getFilteredEntries();
+        const elapsed = (performance.now() - t0).toFixed(2);
+
+        const totalBasis = isGlobalSearch ? getAllEntriesAcrossSlots().length : getActiveEntries().length;
+        els.totalCountStat.textContent = totalBasis.toLocaleString("tr");
+        els.filteredCountStat.textContent = filtered.length.toLocaleString("tr");
+        els.searchSpeedText.textContent = isGlobalSearch
+          ? `Tüm dosyalar (${state.slots.length} dosya) · Tarama: ${elapsed} ms`
+          : `Dosya: ${state.activeSlot} · Tarama: ${elapsed} ms`;
+
+        const activeFilters = [];
+        if (isGlobalSearch) activeFilters.push(`"${state.query.trim()}"`);
+        if (state.category) activeFilters.push(`Kategori: ${state.category}`);
+        if (state.letter && state.letter !== "Tümü") activeFilters.push(`Harf: ${state.letter}`);
+
+        if (!state.loaded) {
+          els.statusText.textContent = "Veritabanı dosyaları yükleniyor...";
+        } else {
+          els.statusText.textContent = isGlobalSearch
+            ? `[Tüm Dosyalar] ${filtered.length.toLocaleString("tr")} madde bulundu (${activeFilters.join(" · ")})`
+            : activeFilters.length
+            ? `[${state.activeSlot}] ${filtered.length.toLocaleString("tr")} madde bulundu (${activeFilters.join(" · ")})`
+            : `[${state.activeSlot}] Toplam ${filtered.length.toLocaleString("tr")} madde listeleniyor`;
+        }
+
+        renderDetail();
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (state.page > totalPages) state.page = totalPages;
+        if (state.page < 1) state.page = 1;
+
+        const startIdx = (state.page - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+        const q = state.query.trim();
+
+        if (!pageItems.length) {
+          els.listContainer.innerHTML = `
+            <div class="empty-state">
+              <p style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">Eşleşen madde bulunamadı</p>
+              <p style="margin: 0;">Arama terimini değiştirebilir veya filtreleri temizleyebilirsiniz.</p>
+            </div>
+          `;
+        } else {
+          els.listContainer.innerHTML = pageItems
+            .map(
+              (item) => `
+              <article class="entry-card">
+                <div class="entry-top">
+                  <div>
+                    <h2 class="entry-title" data-open-id="${escapeHtml(item.id)}" data-open-slot="${escapeHtml(item._slot || state.activeSlot)}">${highlightText(item.title, q)}</h2>
+                    <div class="entry-meta">
+                      ${item.pos ? `${highlightText(item.pos, q)}` : ""}
+                      ${item.pos && item.etymology ? " · " : ""}
+                      ${item.etymology ? `Köken: ${highlightText(item.etymology, q)}` : ""}
+                    </div>
+                  </div>
+                </div>
+
+                <p class="entry-summary">${highlightText(item.summary, q)}</p>
+              </article>
+            `
+            )
+            .join("");
+        }
+
+        if (filtered.length > PAGE_SIZE) {
+          els.paginationContainer.innerHTML = `
+            <button type="button" class="btn" id="prevPageBtn" ${state.page <= 1 ? "disabled" : ""}>← Önceki</button>
+            <span class="badge">Sayfa ${state.page} / ${totalPages}</span>
+            <button type="button" class="btn" id="nextPageBtn" ${state.page >= totalPages ? "disabled" : ""}>Sonraki →</button>
+          `;
+          document.getElementById("prevPageBtn")?.addEventListener("click", () => {
+            state.page -= 1;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+          document.getElementById("nextPageBtn")?.addEventListener("click", () => {
+            state.page += 1;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        } else {
+          els.paginationContainer.innerHTML = "";
+        }
+      }
+
+      async function loadDatabaseFromGitHub() {
+        let slotNames = [...FALLBACK_SLOTS];
+
+        try {
+          const manifestRes = await fetch(MANIFEST_URL, { cache: "no-cache" });
+          if (manifestRes.ok) {
+            const manifestData = await manifestRes.json();
+            if (Array.isArray(manifestData) && manifestData.length) {
+              const cleaned = Array.from(new Set(manifestData.map(sanitizeSlotName).filter(Boolean)));
+              if (cleaned.length) slotNames = cleaned;
+            }
+          }
+        } catch (err) {}
+
+        state.slots = slotNames;
+        state.activeSlot = slotNames[0] || FALLBACK_SLOTS[0];
+        state.slotMap = {};
+
+        await Promise.all(
+          slotNames.map(async (slotName) => {
+            try {
+              const res = await fetch(`${DATA_BASE_PATH}${encodeURIComponent(slotName)}.json`, { cache: "no-cache" });
+              if (!res.ok) {
+                state.slotMap[slotName] = [];
+                return;
+              }
+              const parsed = await res.json();
+              const arr = Array.isArray(parsed) ? parsed : (parsed && typeof parsed === "object" ? [parsed] : []);
+              state.slotMap[slotName] = arr.map(normalizeEntry).filter((e) => e.title && e.summary);
+            } catch (err) {
+              state.slotMap[slotName] = [];
+            }
+          })
+        );
+
+        state.loaded = true;
+        render();
+      }
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.body.classList.toggle("dark", isDark);
+        els.themeBtn.textContent = isDark ? "Aydınlık Mod" : "Karanlık Mod";
+        try {
+          localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+        } catch (err) {}
+      }
+
+      els.saveSlotFilter.addEventListener("change", (e) => {
+        state.activeSlot = e.target.value;
+        state.selectedId = null;
+        state.selectedSlot = null;
+        state.category = "";
+        state.page = 1;
+        render();
+      });
+
+      els.searchInput.addEventListener("input", (e) => {
+        state.query = e.target.value;
+        state.page = 1;
+        render();
+      });
+
+      els.clearSearchBtn.addEventListener("click", () => {
+        els.searchInput.value = "";
+        state.query = "";
+        state.page = 1;
+        render();
+        els.searchInput.focus();
+      });
+
+      els.homeLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        state.selectedId = null;
+        state.selectedSlot = null;
+        state.query = "";
+        state.category = "";
+        state.letter = "Tümü";
+        state.page = 1;
+        els.searchInput.value = "";
+        render();
+      });
+
+      els.alphaBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-letter]");
+        if (!btn) return;
+        state.letter = btn.getAttribute("data-letter") || "Tümü";
+        state.page = 1;
+        render();
+      });
+
+      els.categoryFilter.addEventListener("change", (e) => {
+        state.category = e.target.value;
+        state.page = 1;
+        render();
+      });
+
+      els.sortSelect.addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        state.page = 1;
+        render();
+      });
+
+      document.addEventListener("click", (e) => {
+        const openBtn = e.target.closest("[data-open-id]");
+        if (openBtn) {
+          state.selectedId = openBtn.getAttribute("data-open-id");
+          state.selectedSlot = openBtn.getAttribute("data-open-slot") || state.activeSlot;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      els.themeBtn.addEventListener("click", () => {
+        const isDark = document.body.classList.contains("dark");
+        applyTheme(isDark ? "light" : "dark");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== els.searchInput) {
+          const tag = document.activeElement && document.activeElement.tagName;
+          if (tag !== "INPUT" && tag !== "SELECT") {
+            e.preventDefault();
+            els.searchInput.focus();
+          }
+        }
+      });
+
+      let savedTheme = "light";
+      try {
+        savedTheme = localStorage.getItem(THEME_KEY) || "light";
+      } catch (err) {}
+      applyTheme(savedTheme);
+      render();
+      loadDatabaseFromGitHub();
+    })();
+  </script>
+</body>
+</html>
