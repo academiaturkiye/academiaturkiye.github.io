@@ -75,6 +75,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
     }
 
@@ -108,7 +109,9 @@
     }
 
     .search-box {
-      flex: 1 1 320px;
+      flex: 0 1 560px;
+      width: 100%;
+      margin: 0 auto;
       position: relative;
       display: flex;
       align-items: center;
@@ -184,21 +187,24 @@
       margin: 0 auto;
       padding: 0 18px 10px;
       display: flex;
-      gap: 4px;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2px;
       overflow-x: auto;
       scrollbar-width: thin;
     }
 
     .alpha-btn {
-      min-width: 30px;
-      height: 28px;
-      padding: 0 6px;
-      border-radius: 7px;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 4px;
+      border-radius: 6px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 700;
+      line-height: 1;
     }
 
     .alpha-btn:hover {
@@ -819,7 +825,7 @@
 
         if (!pageItems.length) {
           els.listContainer.innerHTML = `
-            <div class="empty-state">
+            <div class="panel empty-state">
               <p style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;">Eşleşen madde bulunamadı</p>
               <p style="margin: 0;">Arama terimini değiştirebilir veya filtreleri temizleyebilirsiniz.</p>
             </div>
