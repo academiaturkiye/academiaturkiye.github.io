@@ -1,0 +1,176 @@
+[
+  {
+    "id": "seed-1",
+    "title": "nexoş",
+    "category": "Bilgisayar Bilimleri",
+    "pos": "İsim",
+    "etymology": "Harizmî (el-Harezmi) adından türetilmiş terim",
+    "summary": "Belirli bir problemi çözmek veya belirli bir hedefe ulaşmak için tanımlanmış, sonlu ve sıralı adımlar kümesi.",
+    "body": "## Temel Özellikler\nİyi bir algoritma açık, kesin, sonlu adımlı ve uygulanabilir olmalıdır.\n\n## Zaman ve Bellek Karmaşıklığı\nAlgoritmaların verimliliği genellikle Big-O notasyonu ile değerlendirilir.",
+    "example": "En kısa yolu bulmak için en uygun algoritmayı seçmek sistem yanıt süresini ciddi biçimde kısaltır.",
+    "tags": [
+      "yazılım",
+      "mantık",
+      "veri yapısı"
+    ],
+    "updatedAt": "2026-11-29T13:32:25.515Z"
+  },
+  {
+    "id": "seed-2",
+    "title": "hindî",
+    "category": "Dilbilim",
+    "pos": "İsim",
+    "etymology": "Yunanca etymologia (gerçek anlam / sözcük kökeni)",
+    "summary": "Sözcüklerin tarihsel kökenlerini, ses ve anlam değişimlerini inceleyen dilbilim dalı.",
+    "body": "## Ses ve Anlam Kaymaları\nSözcükler zaman içinde daralma, genişleme veya mecazlaşma yoluyla yeni anlamlar kazanabilir.",
+    "example": "Sözcüğün etimolojisini incelemek anlamındaki tarihsel katmanları görünür kılar.",
+    "tags": [
+      "dilbilim",
+      "köken",
+      "sözlük"
+    ],
+    "updatedAt": "2026-11-29T13:32:39.619Z"
+  },
+  {
+    "id": "seed-3",
+    "title": "xort",
+    "category": "Fizik",
+    "pos": "İsim",
+    "etymology": "Yunanca entropia (dönüşüm / içe yönelim)",
+    "summary": "Termodinamikte sistemdeki düzensizliğin veya kullanılamayan enerjinin ölçüsü; bilgi kuramında belirsizlik göstergesi.",
+    "body": "## İki Temel Bağlam\nFizikte ısı akışı ve tersinmez süreçlerle, bilgi kuramında ise olasılık dağılımının öngörülemezliğiyle ilişkilidir.",
+    "example": "Sıcak bir içeceğin oda sıcaklığına gelmesi entropi artışının günlük bir örneğidir.",
+    "tags": [
+      "termodinamik",
+      "fizik",
+      "bilgi kuramı"
+    ],
+    "updatedAt": "2026-11-29T13:33:31.485Z"
+  },
+  {
+    "id": "seed-4",
+    "title": "li hev hat",
+    "category": "Felsefe & Bilim",
+    "pos": "İsim",
+    "etymology": "Yunanca paradeigma (örnek, model, kalıp)",
+    "summary": "Belirli bir dönemde bir bilim topluluğunun problemleri tanımlama ve çözme biçimini belirleyen ortak kavramsal çerçeve.",
+    "body": "## Paradigma Kayması\nYeni bulgular eski varsayımlarla çeliştiğinde araştırmacılar yeni bir kuramsal çerçeveye yönelebilir.",
+    "example": "Yer merkezli evren anlayışından güneş merkezli modele geçiş önemli bir paradigma değişimidir.",
+    "tags": [
+      "felsefe",
+      "bilim",
+      "yöntem"
+    ],
+    "updatedAt": "2026-11-29T13:33:50.499Z"
+  },
+  {
+    "id": "seed-5",
+    "title": "hemû",
+    "category": "Veri & Bilgi Sistemleri",
+    "pos": "İsim",
+    "etymology": "Latince index (gösterge, işaret, liste)",
+    "summary": "Kurmanci: Büyük veri kümelerinde Zazakî: aranan kayıtlara tüm veriyi baştan Soranî: sona taramadan hızlı erişim Farisî: sağlayan yapılandırma îngilizî: süreci. Turki: süreci",
+    "body": "## Performans Etkisi\nDoğru seçilmiş bir dizin milyonlarca kayıt arasından milisaniyeler içinde sonuç döndürebilir.",
+    "example": "Sık aranan alanların indekslenmesi arama sorgularını belirgin biçimde hızlandırır.",
+    "tags": [
+      "veri",
+      "arama",
+      "performans"
+    ],
+    "updatedAt": "2026-11-29T15:41:44.942Z"
+  },
+  {
+    "id": "entry-1795966649969",
+    "title": "nû",
+    "category": "sözcük",
+    "pos": "isim",
+    "etymology": "nû",
+    "summary": "kısa açıklama",
+    "body": "detaylı açıklama",
+    "example": "örnek cümle",
+    "tags": [
+      "sözcükler"
+    ],
+    "updatedAt": "2026-11-29T15:37:29.969Z"
+  },
+  {
+    "id": "seed-1",
+    "title": "nexoş",
+    "category": "Bilgisayar Bilimleri",
+    "pos": "İsim",
+    "etymology": "Harizmî (el-Harezmi) adından türetilmiş terim",
+    "summary": "Belirli bir problemi çözmek veya belirli bir hedefe ulaşmak için tanımlanmış, sonlu ve sıralı adımlar kümesi.",
+    "body": "## Temel Özellikler\nİyi bir algoritma açık, kesin, sonlu adımlı ve uygulanabilir olmalıdır.\n\n## Zaman ve Bellek Karmaşıklığı\nAlgoritmaların verimliliği genellikle Big-O notasyonu ile değerlendirilir.",
+    "example": "En kısa yolu bulmak için en uygun algoritmayı seçmek sistem yanıt süresini ciddi biçimde kısaltır.",
+    "tags": [
+      "yazılım",
+      "mantık",
+      "veri yapısı"
+    ],
+    "updatedAt": "2026-11-29T13:32:25.515Z"
+  },
+  {
+    "id": "seed-2",
+    "title": "hindî",
+    "category": "Dilbilim",
+    "pos": "İsim",
+    "etymology": "Yunanca etymologia (gerçek anlam / sözcük kökeni)",
+    "summary": "Sözcüklerin tarihsel kökenlerini, ses ve anlam değişimlerini inceleyen dilbilim dalı.",
+    "body": "## Kurmanci\n➤ Başlık\nSözcükler zaman içinde daralma, genişleme veya mecazlaşma yoluyla yeni anlamlar kazanabilir.\n\n  ⤷ Alt Başlık\n     ↳ Alt Başlık (İç içe alt başlıklar için çok uygundur)\n\n## Kurmancki\n➤ Başlık\nSözcükler zaman içinde daralma, genişleme veya mecazlaşma yoluyla yeni anlamlar kazanabilir.\n\n  ⤷ Alt Başlık\n     ↳ Alt Başlık (İç içe alt başlıklar için çok uygundur)\n\n## Soranî\n➤ Başlık\nSözcükler zaman içinde daralma, genişleme veya mecazlaşma yoluyla yeni anlamlar kazanabilir.\n\n  ⤷ Alt Başlık\n     ↳ Alt Başlık (İç içe alt başlıklar için çok uygundur)",
+    "example": "Sözcüğün etimolojisini incelemek anlamındaki tarihsel katmanları görünür kılar.",
+    "tags": [
+      "dilbilim",
+      "köken",
+      "sözlük"
+    ],
+    "updatedAt": "2026-11-29T15:31:54.906Z"
+  },
+  {
+    "id": "seed-3",
+    "title": "xort",
+    "category": "Fizik",
+    "pos": "İsim",
+    "etymology": "Yunanca entropia (dönüşüm / içe yönelim)",
+    "summary": "Termodinamikte sistemdeki düzensizliğin veya kullanılamayan enerjinin ölçüsü; bilgi kuramında belirsizlik göstergesi.",
+    "body": "## İki Temel Bağlam\nFizikte ısı akışı ve tersinmez süreçlerle, bilgi kuramında ise olasılık dağılımının öngörülemezliğiyle ilişkilidir.",
+    "example": "Sıcak bir içeceğin oda sıcaklığına gelmesi entropi artışının günlük bir örneğidir.",
+    "tags": [
+      "termodinamik",
+      "fizik",
+      "bilgi kuramı"
+    ],
+    "updatedAt": "2026-11-29T13:33:31.485Z"
+  },
+  {
+    "id": "seed-4",
+    "title": "li hev hat",
+    "category": "Felsefe & Bilim",
+    "pos": "İsim",
+    "etymology": "Yunanca paradeigma (örnek, model, kalıp)",
+    "summary": "Belirli bir dönemde bir bilim topluluğunun problemleri tanımlama ve çözme biçimini belirleyen ortak kavramsal çerçeve.",
+    "body": "## Paradigma Kayması\nYeni bulgular eski varsayımlarla çeliştiğinde araştırmacılar yeni bir kuramsal çerçeveye yönelebilir.",
+    "example": "Yer merkezli evren anlayışından güneş merkezli modele geçiş önemli bir paradigma değişimidir.",
+    "tags": [
+      "felsefe",
+      "bilim",
+      "yöntem"
+    ],
+    "updatedAt": "2026-11-29T13:33:50.499Z"
+  },
+  {
+    "id": "seed-5",
+    "title": "hemû",
+    "category": "Veri & Bilgi Sistemleri",
+    "pos": "İsim",
+    "etymology": "Latince index (gösterge, işaret, liste)",
+    "summary": "Kurmanci: Büyük veri kümelerinde Zazakî: aranan kayıtlara tüm veriyi baştan Soranî: sona taramadan hızlı erişim Farisî: sağlayan yapılandırma îngilizî: süreci. Turki: süreci",
+    "body": "## Performans Etkisi\nDoğru seçilmiş bir dizin milyonlarca kayıt arasından milisaniyeler içinde sonuç döndürebilir.",
+    "example": "Sık aranan alanların indekslenmesi arama sorgularını belirgin biçimde hızlandırır.",
+    "tags": [
+      "veri",
+      "arama",
+      "performans"
+    ],
+    "updatedAt": "2026-11-29T15:41:44.942Z"
+  }
+]
