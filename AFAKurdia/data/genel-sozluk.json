@@ -1,0 +1,362 @@
+[
+  {
+    "id": "entry-1",
+    "title": "Algoritma",
+    "category": "Bilim ve Teknoloji",
+    "pos": "İsim, Bilişim Terimi",
+    "etymology": "Özbek matematikçi El-Hârizmî’nin (Algoritmi) adından türemiştir.",
+    "summary": "Belirli bir problemi çözmek veya belirli bir amaca ulaşmak için tasarlanan, başlangıcı ve sonu belli olan sonlu adımlar dizisi.",
+    "content": "Algoritma, matematik ve bilgisayar bilimlerinde bir işi yapmak için tanımlanan, bir başlangıç durumundan başladığında açıkça belirlenmiş bir son durumunda sonlanan, sonlu işlemler kümesidir.\n\n## Tarihsel Köken\nTerim, 9. yüzyılda yaşamış büyük matematikçi Muhammed bin Musa el-Hârizmî'nin adının Latinceye \"Algoritmi\" olarak çevrilmesinden gelir.\n\n## Temel Özellikleri\nİyi bir algoritmanın kesinlik, sonluluk, girdi/çıktı sahip olması ve etkinlik gibi temel nitelikleri taşıması gerekir.",
+    "example": "Arama motorları, milyonlarca kaydı milisaniyeler içinde sıralamak için indeksleme algoritmaları kullanır.",
+    "tags": [
+      "bilgisayar bilimi",
+      "matematik",
+      "yazılım",
+      "hârizmî",
+      "veri yapıları"
+    ],
+    "createdAt": 1794402434793,
+    "updatedAt": 1795784834793,
+    "_score": 0
+  },
+  {
+    "id": "entry-2",
+    "title": "Epistemoloji",
+    "category": "Felsefe",
+    "pos": "İsim, Felsefe Terimi",
+    "etymology": "Antik Yunanca \"epistēmē\" (bilgi) ve \"logos\" (kuram, bilim) sözcüklerinden gelir.",
+    "summary": "Bilginin doğasını, kaynağını, kapsamını, doğruluğunu ve sınırlarını inceleyen felsefe dalı; bilgi felsefesi.",
+    "content": "Epistemoloji veya bilgi kuramı, \"Neyi bilebiliriz?\", \"Bilgi nasıl elde edilir?\" ve \"Doğru bilgi ile sanı arasındaki fark nedir?\" gibi temel soruları ele alır.\n\n## Temel Yaklaşımlar\nFelsefe tarihinde bilginin kaynağına ilişkin iki ana akım öne çıkar: Bilginin doğuştan gelen akıl ilkelerine dayandığını savunan Rasyonalizm (Akılcılık) ve tüm bilgilerin duyusal deneyimlerden kaynaklandığını öne süren Empirizm (Deneycilik).",
+    "example": "Platon’un Theaitetos diyaloğu, epistemolojinin ilk sistematik metinlerinden biri kabul edilir.",
+    "tags": [
+      "felsefe",
+      "bilgi kuramı",
+      "rasyonalizm",
+      "empirizm",
+      "mantık"
+    ],
+    "createdAt": 1794488834793,
+    "updatedAt": 1794488834793,
+    "_score": 0
+  },
+  {
+    "id": "entry-3",
+    "title": "Mülemma",
+    "category": "Edebiyat ve Sanat",
+    "pos": "İsim, Divan Edebiyatı",
+    "etymology": "Arapça \"lem‘\" (parıldama, alacalı olma) kökünden türemiştir.",
+    "summary": "Divan edebiyatında dizeleri veya beyitleri Türkçe, Arapça ve Farsça gibi farklı dillerde karışık olarak yazılmış şiir türü.",
+    "content": "Mülemma, kelime anlamı olarak \"alacalı, renkli, parıltılı\" demektir. Klasik Türk edebiyatında şairlerin dil hakimiyetlerini göstermek amacıyla başvurdukları sanatsal bir biçimdir.\n\n## Yapısal Özellikleri\nBir gazelin veya kasidenin bir dizesi Türkçe, diğer dizesi Farsça ya da Arapça olabilir. Mevlânâ ve Fuzûlî bu türün en başarılı örneklerini vermiştir.",
+    "example": "Fuzûlî’nin Türkçe, Farsça ve Arapça beyitleri ustalıkla ördüğü gazeli, edebiyatımızdaki en meşhur mülemma örneklerindendir.",
+    "tags": [
+      "divan edebiyatı",
+      "şiir",
+      "fuzûlî",
+      "osmanlıca",
+      "belagat"
+    ],
+    "createdAt": 1794575234793,
+    "updatedAt": 1795525634793,
+    "_score": 0
+  },
+  {
+    "id": "entry-4",
+    "title": "Etimoloji",
+    "category": "Dilbilim",
+    "pos": "İsim, Bilim Dalı",
+    "etymology": "Yunanca \"etymon\" (gerçek anlam) ve \"logia\" (bilim) sözcüklerinden türemiştir.",
+    "summary": "Sözcüklerin kökenini, tarihsel süreç içindeki biçim ve anlam değişimlerini inceleyen dilbilim dalı; köken bilimi.",
+    "content": "Etimoloji, bir kelimenin en eski yazılı kayıtlarına kadar izini sürerek hangi dilden geldiğini, hangi eklerle türediğini ve zamanla nasıl anlam kaymalarına uğradığını araştırır.\n\n## Türkçede Etimoloji\nTürkçenin tarihsel derinliği Orhun Yazıtları'na kadar uzanır. Ses değişimleri (örneğin Eski Türkçedeki \"sub\" kelimesinin günümüzde \"su\" biçimine evrilmesi) etimolojik analizlerle açıklanır.",
+    "example": "Etimoloji sözlükleri, \"kitap\" kelimesinin Arapça \"ktb\" (yazmak) kökünden türediğini gösterir.",
+    "tags": [
+      "dilbilim",
+      "köken bilimi",
+      "sözlükbilim",
+      "türkçe",
+      "tarihsel dilbilim"
+    ],
+    "createdAt": 1794661634793,
+    "updatedAt": 1794661634793,
+    "_score": 0
+  },
+  {
+    "id": "entry-5",
+    "title": "Entropi",
+    "category": "Bilim ve Teknoloji",
+    "pos": "İsim, Fizik ve Bilgi Kuramı",
+    "etymology": "Yunanca \"en-\" (içinde) ve \"tropē\" (dönüşüm) kelimelerinden Rudolf Clausius tarafından türetilmiştir.",
+    "summary": "Bir termodinamik sistemdeki düzensizliğin, rastgeleliğin ve kullanılamayan enerjinin ölçüsü.",
+    "content": "Termodinamiğin ikinci yasasına göre, kapalı bir sistemdeki toplam entropi zamanla asla azalmaz; ya sabit kalır ya da artar.\n\n## Bilgi Kuramında Entropi\nClaude Shannon, 1948 yılında entropi kavramını iletişim ve bilişim dünyasına uyarlamıştır. Shannon entropisi, bir mesajdaki belirsizliği veya taşınan ortalama bilgi miktarını ölçer.",
+    "example": "Sıcak bir kahve fincanının oda sıcaklığına gelene kadar soğuması, sistemdeki entropi artışının günlük bir örneğidir.",
+    "tags": [
+      "fizik",
+      "termodinamik",
+      "enerji",
+      "shannon",
+      "bilgi kuramı"
+    ],
+    "createdAt": 1794748034793,
+    "updatedAt": 1795871234793,
+    "_score": 0
+  },
+  {
+    "id": "entry-6",
+    "title": "Bilişsel Çelişki",
+    "category": "Psikoloji",
+    "pos": "İsim Tamlaması, Sosyal Psikoloji",
+    "etymology": "İngilizce \"Cognitive Dissonance\" kavramının Türkçe karşılığıdır (Leon Festinger, 1957).",
+    "summary": "Bireyin birbiriyle çelişen iki inanca, değere veya tutuma aynı anda sahip olması durumunda yaşadığı zihinsel huzursuzluk hali.",
+    "content": "Sosyal psikolog Leon Festinger tarafından ortaya atılan kurama göre, insanlar zihinsel tutarlılık arayışı içindedir. Eylemleri ile inançları çatıştığında ortaya çıkan psikolojik gerilimi azaltmak için bireyler ya davranışlarını değiştirir ya da inançlarını rasyonalize eder.",
+    "example": "Bilişsel çelişki yaşayan tüketici, pahalı bir ürün aldıktan sonra olumsuz yorumları görmezden gelme eğilimindedir.",
+    "tags": [
+      "psikoloji",
+      "davranış",
+      "zihin",
+      "festinger",
+      "sosyal psikoloji"
+    ],
+    "createdAt": 1794834434793,
+    "updatedAt": 1794834434793,
+    "_score": 0
+  },
+  {
+    "id": "entry-7",
+    "title": "Kervansaray",
+    "category": "Tarih",
+    "pos": "İsim, Mimari ve Tarih",
+    "etymology": "Farsça \"kārvān\" (kervan) ve \"sarāy\" (konak, büyük yapı) sözcüklerinin birleşimidir.",
+    "summary": "Tarihi ticaret yolları üzerinde kervanların ve yolcuların güvenli konaklaması için inşa edilmiş büyük han yapısı.",
+    "content": "Özellikle Anadolu Selçuklu Devleti döneminde İpek Yolu ve Baharat Yolu güzergahlarında, bir devenin günlük yürüyüş mesafesi olan yaklaşık 30-40 kilometre aralıklarla inşa edilmişlerdir.\n\n## Sosyal ve Ekonomik İşlevi\nKervansaraylar içinde hamam, mescit, revir ve erzak depoları barındıran, tüccarlara üç gün boyunca ücretsiz konaklama sunan vakıf kurumlarıydı.",
+    "example": "Anadolu Selçuklu sultanları, ticareti canlandırmak için kervansaraylarda zarar gören tüccarlara devlet sigortası uygulamıştır.",
+    "tags": [
+      "tarih",
+      "selçuklu",
+      "ipek yolu",
+      "mimari",
+      "ticaret"
+    ],
+    "createdAt": 1794920834793,
+    "updatedAt": 1794920834793,
+    "_score": 0
+  },
+  {
+    "id": "entry-8",
+    "title": "Stoacılık",
+    "category": "Felsefe",
+    "pos": "İsim, Antik Felsefe Okulu",
+    "etymology": "Atina’daki \"Stoa Poikile\" (Resimli Revak) adlı yapıdan adını almıştır.",
+    "summary": "Erdemin tek gerçek iyi olduğunu, insanın kontrol edemediği dış olaylara karşı sarsılmaz bir iç huzur geliştirmesi gerektiğini savunan felsefe okulu.",
+    "content": "MÖ 3. yüzyılda Kıbrıslı Zenon tarafından kurulan Stoacılık; Seneca, Epiktetos ve Roma İmparatoru Marcus Aurelius gibi düşünürlerle zirveye ulaşmıştır.\n\n## Kontrol Dikotomisi\nStoacı felsefenin temel taşı, dünyadaki şeyleri kontrol edebildiklerimiz (düşüncelerimiz, tepkilerimiz) ve kontrol edemediklerimiz (hava durumu, başkalarının görüşleri) olarak ikiye ayırmaktır.",
+    "example": "Epiktetos’un \"İnsanları olaylar değil, olaylara yükledikleri anlamlar üzer\" sözü Stoacılığın özünü yansıtır.",
+    "tags": [
+      "felsefe",
+      "antik yunan",
+      "marcus aurelius",
+      "etik",
+      "erdem"
+    ],
+    "createdAt": 1795007234793,
+    "updatedAt": 1795007234793,
+    "_score": 0
+  },
+  {
+    "id": "entry-9",
+    "title": "İmece",
+    "category": "Günlük Terimler",
+    "pos": "İsim, Kültür ve Toplum",
+    "etymology": "Eski Türkçe \"emgek\" (emek, zahmet) kökünden geliştiği düşünülmektedir.",
+    "summary": "Kırsal topluluklarda köyün ortak işlerinin veya bir kişinin ağır işlerinin el birliğiyle ve karşılıksız yardımlaşmayla yapılması geleneği.",
+    "content": "Anadolu kültürünün en köklü dayanışma biçimlerinden biri olan imece; hasat toplama, ev yapma, düğün hazırlığı veya köy yolunun onarılması gibi işlerde toplumsal birliği güçlendirir.",
+    "example": "Köydeki okulun çatısı tüm mahallelinin katıldığı imece usulüyle iki günde yenilendi.",
+    "tags": [
+      "kültür",
+      "anadolu",
+      "dayanışma",
+      "gelenek",
+      "toplum"
+    ],
+    "createdAt": 1795093634793,
+    "updatedAt": 1795093634793,
+    "_score": 0
+  },
+  {
+    "id": "entry-10",
+    "title": "Fırsat Maliyeti",
+    "category": "Ekonomi ve Hukuk",
+    "pos": "İsim Tamlaması, İktisat Terimi",
+    "etymology": "İngilizce \"Opportunity Cost\" teriminin karşılığıdır.",
+    "summary": "Bir ekonomik seçim yapıldığında, vazgeçilen en iyi ikinci alternatifin sağladığı fayda veya getiri.",
+    "content": "Kaynakların kıt, ihtiyaçların sınırsız olduğu iktisat biliminde her tercihin bir bedeli vardır. Fırsat maliyeti yalnızca harcanan parayı değil, o kaynakla yapılabilecek diğer en kârlı seçeneğin kaybını da ölçer.",
+    "example": "Üniversite okumaya karar veren bir gencin, o dört yıl boyunca çalışarak kazanabileceği maaş, eğitiminin fırsat maliyetini oluşturur.",
+    "tags": [
+      "ekonomi",
+      "iktisat",
+      "finans",
+      "karar verme",
+      "yatırım"
+    ],
+    "createdAt": 1795180034793,
+    "updatedAt": 1795180034793,
+    "_score": 0
+  },
+  {
+    "id": "entry-11",
+    "title": "Teşbih",
+    "category": "Edebiyat ve Sanat",
+    "pos": "İsim, Edebi Sanat",
+    "etymology": "Arapça \"şebeh\" (benzeme) kökünden türemiştir.",
+    "summary": "Aralarında ortak nitelik bulunan iki kavramdan zayıf olanı nitelik bakımından daha güçlü olana benzetme sanatı.",
+    "content": "Tam bir teşbihte dört temel unsur bulunur: Benzeyen, kendisine benzetilen, benzetme yönü ve benzetme edatı (gibi, sanki, adeta). Yalnızca benzeyen ve kendisine benzetilen ile yapılan teşbihlere ise \"Teşbih-i Beliğ\" (güzel benzetme) denir.",
+    "example": "\"Aslan gibi cesur asker\" ifadesinde asker benzeyen, aslan kendisine benzetilen, cesaret ise benzetme yönüdür.",
+    "tags": [
+      "edebiyat",
+      "söz sanatları",
+      "belagat",
+      "şiir",
+      "benzetme"
+    ],
+    "createdAt": 1795266434793,
+    "updatedAt": 1795266434793,
+    "_score": 0
+  },
+  {
+    "id": "entry-12",
+    "title": "Katalizör",
+    "category": "Bilim ve Teknoloji",
+    "pos": "İsim, Kimya Terimi",
+    "etymology": "Yunanca \"katalysis\" (çözülme, gevşeme) sözcüğünden gelir.",
+    "summary": "Bir kimyasal tepkimenin aktivasyon enerjisini düşürerek tepkime hızını artıran, ancak tepkime sonunda kendisi değişmeden kalan madde.",
+    "content": "Katalizörler tepkimenin yönünü veya denge sabitini değiştirmez; yalnızca dengeye ulaşma süresini kısaltır. Canlı organizmalarda biyokimyasal tepkimeleri hızlandıran protein yapılı katalizörlere \"enzim\" adı verilir.",
+    "example": "Otomobil egzoz sistemlerindeki katalitik konvertörler, zararlı gazları daha az zararlı bileşiklere dönüştüren katalizörler içerir.",
+    "tags": [
+      "kimya",
+      "tepkime",
+      "enzim",
+      "enerji",
+      "biyokimya"
+    ],
+    "createdAt": 1795352834793,
+    "updatedAt": 1795352834793,
+    "_score": 0
+  },
+  {
+    "id": "entry-13",
+    "title": "Özne ve Yüklem Uyumu",
+    "category": "Dilbilim",
+    "pos": "Dilbilgisi Kuralı",
+    "etymology": "Türkçe sözdizimi (sentaks) kurallarından biridir.",
+    "summary": "Cümlede özne ile yüklem arasında tekillik-çoğulluk ve kişi bakımından bulunması gereken dilbilgisel tutarlılık.",
+    "content": "Türkçede özne insan ve çoğul ise yüklem tekil de çoğul da olabilir. Ancak özne insan dışındaki varlıklar (hayvan, bitki, cansız nesne veya soyut kavram) ve çoğul ise yüklem daima tekil kullanılır.",
+    "example": "\"Kuşlar güneye göç ediyor\" cümlesi doğruyken, \"Kuşlar göç ediyorlar\" kullanımı anlatım bozukluğuna yol açar.",
+    "tags": [
+      "dilbilgisi",
+      "türkçe",
+      "sözdizimi",
+      "anlatım bozukluğu",
+      "yazım"
+    ],
+    "createdAt": 1795439234793,
+    "updatedAt": 1795439234793,
+    "_score": 0
+  },
+  {
+    "id": "entry-14",
+    "title": "Sürdürülebilirlik",
+    "category": "Ekonomi ve Hukuk",
+    "pos": "İsim, Çevre ve Kalkınma",
+    "etymology": "Türkçe \"sürdürmek\" fiilinden türetilmiştir (İng. Sustainability).",
+    "summary": "Bugünün ihtiyaçlarını, gelecek kuşakların kendi ihtiyaçlarını karşılama imkanından ödün vermeden karşılayabilme ilkesi.",
+    "content": "1987 Brundtland Raporu ile küresel literatüre giren kavram; çevresel koruma, ekonomik verimlilik ve toplumsal eşitlik olmak üzere üç temel sütun üzerinde yükselir.",
+    "example": "Yenilenebilir enerji yatırımları, uzun vadeli ekonomik ve ekolojik sürdürülebilirliğin temel taşını oluşturur.",
+    "tags": [
+      "ekoloji",
+      "çevre",
+      "kalkınma",
+      "enerji",
+      "gelecek"
+    ],
+    "createdAt": 1795525634793,
+    "updatedAt": 1795525634793,
+    "_score": 0
+  },
+  {
+    "id": "entry-15",
+    "title": "İçgörü",
+    "category": "Psikoloji",
+    "pos": "İsim, Bilişsel Psikoloji",
+    "etymology": "Türkçe \"iç\" ve \"görü\" sözcüklerinin birleşimidir (İng. Insight).",
+    "summary": "Kişinin kendi duygularını, davranış nedenlerini derinlemesine kavrama yetisi veya bir problemin çözümünün zihinde aniden belirmesi.",
+    "content": "Gestalt psikolojisinde Wolfgang Köhler’in çalışmalarıyla önem kazanan içgörü, deneme-yanılma sürecinden farklı olarak problemin unsurları arasındaki ilişkinin bütünlüklü biçimde aniden kavranmasını ifade eder.",
+    "example": "Uzun süre üzerinde düşündüğü matematik sorusunun çözümünü yürüyüş yaparken içgörüyle kavradı.",
+    "tags": [
+      "psikoloji",
+      "gestalt",
+      "farkındalık",
+      "zihin",
+      "problem çözme"
+    ],
+    "createdAt": 1795612034793,
+    "updatedAt": 1795612034793,
+    "_score": 0
+  },
+  {
+    "id": "entry-16",
+    "title": "Hat Sanatı",
+    "category": "Edebiyat ve Sanat",
+    "pos": "İsim Tamlaması, Geleneksel Sanat",
+    "etymology": "Arapça \"hatt\" (çizgi, yazı) sözcüğünden gelir.",
+    "summary": "Arap harflerini estetik ölçülere bağlı kalarak kamış kalem ve is mürekkebi ile güzel ve sanatlı bir biçimde yazma sanatı; hüsnühat.",
+    "content": "İslam sanatlarının en köklü dallarından biri olan hat sanatı; sülüs, nesih, talik, divani ve kufi gibi farklı yazı üsluplarıyla gelişmiştir. Şeyh Hamdullah, Hafız Osman ve Mustafa Rakım Efendi Osmanlı hat ekolünün zirve isimleridir.",
+    "example": "Cami kubbelerindeki celi sülüs kuşak yazıları, hat sanatının mimariyle bütünleştiği başyapıtlardır.",
+    "tags": [
+      "sanat",
+      "hüsnühat",
+      "osmanlı",
+      "geleneksel sanatlar",
+      "estetik"
+    ],
+    "createdAt": 1795698434793,
+    "updatedAt": 1795698434793,
+    "_score": 0
+  },
+  {
+    "id": "entry-17",
+    "title": "Paradigma",
+    "category": "Felsefe",
+    "pos": "İsim, Bilim Felsefesi",
+    "etymology": "Yunanca \"paradeigma\" (örnek, model, kalıp) sözcüğünden türemiştir.",
+    "summary": "Belirli bir dönemde bilim insanları topluluğuna model ve çözüm çerçevesi sunan evrensel olarak kabul görmüş bilimsel başarılar ve değerler bütünü.",
+    "content": "Bilim tarihçisi Thomas Kuhn, \"Bilimsel Devrimlerin Yapısı\" adlı eserinde bilimin doğrusal bir birikimle değil, mevcut paradigmanın krizlere girip yerini yeni bir paradigmaya bıraktığı \"paradigma kaymaları\" ile ilerlediğini savunmuştur.",
+    "example": "Kopernik’in güneş merkezli evren modeli, astronomi tarihinde köklü bir paradigma değişimi yaratmıştır.",
+    "tags": [
+      "bilim felsefesi",
+      "thomas kuhn",
+      "kuram",
+      "model",
+      "felsefe"
+    ],
+    "createdAt": 1795784834793,
+    "updatedAt": 1795784834793,
+    "_score": 0
+  },
+  {
+    "id": "entry-18",
+    "title": "Şûra",
+    "category": "Tarih",
+    "pos": "İsim, Yönetim ve Tarih",
+    "etymology": "Arapça \"meşveret\" (danışma) kökünden türemiştir.",
+    "summary": "Önemli bir konuyu görüşmek, karara bağlamak veya danışmak amacıyla oluşturulan kurul, danışma meclisi.",
+    "content": "Türk-İslam devlet geleneğinde devlet işlerinin istişare ile yürütülmesi esastır. Osmanlı Devleti’nde Şûrâ-yı Devlet (günümüzdeki Danıştay’ın temeli) ve Cumhuriyet döneminde toplanan Maarif Şûraları bu geleneğin kurumsal örnekleridir.",
+    "example": "Eğitim politikalarının uzun vadeli hedefleri, Milli Eğitim Şûrası toplantılarında kapsamlı biçimde ele alındı.",
+    "tags": [
+      "tarih",
+      "yönetim",
+      "meclis",
+      "danışma",
+      "kurumlar"
+    ],
+    "createdAt": 1795871234793,
+    "updatedAt": 1795871234793,
+    "_score": 0
+  }
+]
