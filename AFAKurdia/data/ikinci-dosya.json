@@ -95,7 +95,7 @@
     "history": "Basılı kitap dizinlerinden başlayıp veritabanı B-ağaçları ve ters indeks (inverted index) yapılarına evrilmiştir.",
     "usageRef": "Veritabanı yönetim sistemleri, arama motorları, kütüphanecilik.",
     "editorNote": "Okuma hızını artırırken yazma işlemlerinde ek bakım maliyeti getirebilir.",
-    "body": "## Performans Etkisi\nDoğru seçilmiş bir dizin milyonlarca kayıt arasından milisaniyeler içinde sonuç döndürebilir. ## Performans Etkisi\nDoğru seçilmiş bir dizin milyonlarca kayıt arasından milisaniyeler içinde sonuç döndürebilir. ## Performans Etkisi\nDoğru seçilmiş bir dizin milyonlarca kayıt arasından milisaniyeler içinde sonuç döndürebilir. ## Performans Etkisi\nDoğru seçilmiş bir dizin milyonlarca kayıt arasından milisaniyeler içinde sonuç döndürebilir. ## Performans Etkisi\nDoğru seçilmiş bir dizin milyonlarca kayıt arasından milisaniyeler içinde sonuç döndürebilir.",
+    "body": "## Performans Etkisi\nDoğru seçilmiş bir dizin milyonlarca kayıt arasından milisaniyeler içinde sonuç döndürebilir. .\n\n## Performans Etkisi\nDoğru seçilmiş bir dizin milyonlarca kayıt arasından milisaniyeler içinde sonuç döndürebilir. .\n\n## Performans Etkisi\nDoğru seçilmiş bir dizin milyonlarca kayıt arasından milisaniyeler içinde sonuç döndürebilir. .\n\n## Performans Etkisi\nDoğru seçilmiş bir dizin milyonlarca kayıt arasından milisaniyeler içinde sonuç döndürebilir. ## Performans Etkisi\nDoğru seçilmiş bir dizin milyonlarca kayıt arasından milisaniyeler içinde sonuç döndürebilir.",
     "example": "Sık aranan alanların indekslenmesi arama sorgularını belirgin biçimde hızlandırır.",
     "tags": [
       "veri",
