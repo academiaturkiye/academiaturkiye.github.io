@@ -14,21 +14,19 @@
     "updatedAt": "2026-11-30T21:30:51.294Z"
   },
   {
-    "id": "entry-1",
+    "id": "entry-1796414378748",
     "title": "vêca",
     "category": "zimannasî",
     "pos": "hoker",
     "etymology": "vê+ca",
-    "summary": "ev isminin bükümlü hali vê ile car isminin kısa hali ca'nin birleşiminden oluşan zarf ev",
-    "body": "## Kurmancî: vêga, inca \n kURMANCİ BURAYA \n\n## Zazakî: ... \n zAZAKİ BURAYA \n\n## Soranî:... \n\n## Îngîlîzî:.... \n\n## Turkî: Bu sefer, mademki ",
-    "example": "vêga, vêcar, Îcar, vê carê",
-    "tags": [
-      "zimannasî",
-      "kurmancî",
-      "sözlük"
-    ],
-    "updatedAt": 1795782206629
+    "summary": "\"ev\" isminin bükümlü hali \"vê\" ile \"car\" isminin kısa hali \"ca\"nin birleşiminden oluşan zarf.",
+    "body": "## Eş anlamlı kelimeler: \n* Kurmanci: vêga, inca, vê carê, vêcar, îcar, inca,\n* Zazaki\n* Sorani\n* Farsî\n* ingilizi\n* Turki: Bu sefer, şimdi de, şu anda\n\n## \"Bu sefer\" için örnekler\n* Kurmancî: Min karê xwe qedand, vêca dora te.\n* Zazaki\n* Sorani\n* Farsî\n* ingilizi\n* Turki: Ben işimi bitirdim, bu sefer senin sıran.\n\n## \"şimdi de\" için örnekler\n* Kurmancî: Ewana hatin, lê vê carê ew nayê.\n* Zazaki\n* Sorani\n* Farsî\n* ingilizi\n* Turki: Onlar geldiler şimdi de o gelmiyor\n\n## \"şu anda\" için örnekler\n* Kurmancî: Ez vêga li ber zaningehê me.\n* Zazaki\n* Sorani\n* Farsî\n* ingilizi\n* Turki: Ben şu anda üniversitenin önündeyim.",
+    "example": "vê carê, vêcar, îcar, inca \"bu sefer\" anlamını daha keskin verirken vêga \"şimdi de, şu anda\" anlamını daha keskin verir.",
+    "tags": [],
+    "updatedAt": "2026-12-04T20:20:02.293Z"
   },
+
+
   {
     "id": "entry-2",
     "title": "Epistemoloji",
