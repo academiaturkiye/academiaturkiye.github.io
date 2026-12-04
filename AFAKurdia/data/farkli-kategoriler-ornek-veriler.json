@@ -15,19 +15,17 @@
   },
   {
     "id": "entry-1",
-    "title": "Algoritma",
-    "category": "Bilim ve Teknoloji",
+    "title": "vêca",
+    "category": "zimannasî",
     "pos": "İsim, Bilişim Terimi",
-    "etymology": "Özbek matematikçi El-Hârizmî’nin (Algoritmi) adından türemiştir.",
-    "summary": "Belirli bir problemi çözmek veya belirli bir amaca ulaşmak için tasarlanan, başlangıcı ve sonu belli olan sonlu adımlar dizisi.",
-    "body": "",
-    "example": "Arama motorları, milyonlarca kaydı milisaniyeler içinde sıralamak için indeksleme algoritmaları kullanır.",
+    "etymology": "vê+ca",
+    "summary": "ev isminin bükümlü hali vê ile car isminin kısa hali ca'nin birleşiminden oluşan zarf",
+    "body": "Bu sefer, mademki, ",
+    "example": "vêga, vêcar, Îcar, vê carê",
     "tags": [
-      "bilgisayar bilimi",
-      "matematik",
-      "yazılım",
-      "hârizmî",
-      "veri yapıları"
+      "zimannasî",
+      "kurmancî",
+      "sözlük"
     ],
     "updatedAt": 1795782206629
   },
