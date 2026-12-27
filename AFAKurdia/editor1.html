@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>editor1 — LügâtWiki Çeviri Editörü</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #fbfaf7;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e1da;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #ccfbf1;
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.12);
+      --shadow: 0 8px 24px rgba(24, 24, 27, 0.06);
+      --radius: 12px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    }
+
+    body.dark {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1e232c;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2a303c;
+      --accent: #2dd4bf;
+      --accent-hover: #14b8a6;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 5px 18px;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.92rem;
+      line-height: 1;
+    }
+
+    .brand-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    body.dark .brand-badge { color: #0b1312; }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--muted); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    body.dark .btn-primary { color: #0b1312; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-danger { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .btn-danger:hover:not(:disabled) { background: var(--danger); color: #ffffff; }
+
+    .page-wrapper {
+      max-width: 1680px;
+      margin: 8px auto 48px;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .top-sections {
+      position: sticky;
+      top: 37px;
+      z-index: 25;
+      width: 100%;
+      background: var(--bg);
+      padding: 5px 0 6px;
+      margin-top: -5px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 0.945fr 0.945fr 1.61fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .top-sections .btn { padding: 3px 8px; font-size: 0.7rem; border-radius: 6px; }
+
+    @media (max-width: 1160px) {
+      .top-sections {
+        position: static;
+        padding: 0;
+        margin-top: 0;
+        border-bottom: none;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sub-panel { padding: 6px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; min-width: 0; }
+    .actions-split { padding: 5px 6px; display: grid; grid-template-columns: 0.48fr 1.52fr; gap: 6px; min-width: 0; }
+
+    @media (max-width: 720px) { .actions-split { grid-template-columns: 1fr; } }
+
+    .action-sub {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .row-btn-group {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .row-btn-group .btn {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .save-body { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; flex: 1; }
+    .save-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+    .save-btns { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+
+    .save-bottom .btn#saveBtn {
+      padding: 4.5px 12px;
+      font-size: 1.05rem;
+      min-width: 123px;
+      border-radius: 9px;
+    }
+
+    .target-checks { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      padding: 1px 4px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .check-label input[type="checkbox"] { margin: 0; width: 11px; height: 11px; accent-color: var(--accent); cursor: pointer; }
+    .sub-title { margin: 0; font-size: 0.64rem; font-weight: 800; line-height: 1.1; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .chip-list { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; margin-top: 3px; }
+    .lang-chip { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.68rem; font-weight: 700; line-height: 1.3; }
+    .cat-chip { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 0.68rem; font-weight: 600; line-height: 1.3; }
+    .add-form { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .mini-input { flex: 1; min-width: 72px; padding: 3px 7px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); font-size: 0.7rem; line-height: 1.2; outline: none; }
+    .mini-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .meta-note { font-size: 0.64rem; line-height: 1.1; color: var(--muted); min-height: 0.9em; }
+
+    .table-container { width: 100%; overflow-x: auto; }
+    .trans-table { width: 100%; border-collapse: collapse; min-width: 960px; }
+
+    .trans-table th {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--border);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+      min-width: 165px;
+    }
+
+    .trans-table th.row-num-col { width: 54px; min-width: 54px; text-align: center; color: var(--muted); }
+    .trans-table th.cat-col { width: 165px; min-width: 165px; }
+    .trans-table th:last-child, .trans-table td:last-child { border-right: none; }
+    .trans-table td { padding: 0; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); vertical-align: top; }
+
+    .trans-table td.row-num-cell {
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-2);
+      user-select: none;
+    }
+
+    .cat-select { width: 100%; height: 100%; min-height: 54px; padding: 10px; border: none; background: transparent; font-size: 0.88rem; outline: none; cursor: pointer; }
+    .cat-select:focus { background: var(--accent-soft); }
+
+    .cell-input {
+      width: 100%;
+      min-height: 54px;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      resize: vertical;
+      outline: none;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      display: block;
+    }
+
+    .cell-input:focus { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
+    .empty-msg { padding: 36px 20px; text-align: center; color: var(--muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand" title="Ana Sayfaya Dön">
+        <span class="brand-badge">L</span>
+        <span>LügâtWiki — editor1</span>
+      </a>
+      <div class="top-actions">
+        <a href="ceviriler1.html" class="btn">ceviriler1</a>
+        <a href="index.html" class="btn">← Sözlüğe Dön</a>
+        <button id="themeBtn" class="btn" type="button">Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+    <section class="top-sections" aria-label="Editör kontrol bölümleri">
+      <div class="panel sub-panel">
+        <div>
+          <h2 class="sub-title">Diller</h2>
+          <div id="langList" class="chip-list"></div>
+        </div>
+        <form id="addLangForm" class="add-form">
+          <input id="newLangInput" class="mini-input" type="text" placeholder="Yeni dil ekle / sil..." autocomplete="off" />
+          <button type="submit" class="btn btn-primary">Dil Ekle</button>
+          <button type="button" id="deleteLangBtn" class="btn btn-danger" disabled>Sil</button>
+        </form>
+      </div>
+
+      <div class="panel sub-panel">
+        <div>
+          <h2 class="sub-title">Kategoriler</h2>
+          <div id="catList" class="chip-list"></div>
+        </div>
+        <form id="addCatForm" class="add-form">
+          <input id="newCatInput" class="mini-input" type="text" placeholder="Yeni kategori ekle / sil..." autocomplete="off" />
+          <button type="submit" class="btn">Kategori Ekle</button>
+          <button type="button" id="deleteCatBtn" class="btn btn-danger" disabled>Sil</button>
+        </form>
+      </div>
+
+      <div class="panel actions-split">
+        <div class="action-sub">
+          <h2 class="sub-title">Satır Ekle</h2>
+          <div class="row-btn-group">
+            <button id="addRowBtn" class="btn btn-primary" type="button">satır ekle</button>
+            <button id="clearRowsBtn" class="btn btn-danger" type="button">temizle</button>
+          </div>
+          <div id="rowCountText" class="meta-note">Satır: 0</div>
+        </div>
+
+        <div class="action-sub">
+          <h2 class="sub-title">Kaydet (.js → ./data/)</h2>
+          <div class="save-body">
+            <div id="targetChecks" class="target-checks" role="group" aria-label="Hedef sayfa seçimi">
+              <label class="check-label"><input type="checkbox" name="saveTarget" value="1" checked /> w1</label>
+              <label class="check-label"><input type="checkbox" name="saveTarget" value="2" /> w2</label>
+              <label class="check-label"><input type="checkbox" name="saveTarget" value="3" /> w3</label>
+              <label class="check-label"><input type="checkbox" name="saveTarget" value="4" /> w4</label>
+              <label class="check-label"><input type="checkbox" name="saveTarget" value="5" /> w5</label>
+              <label class="check-label"><input type="checkbox" name="saveTarget" value="6" /> w6</label>
+            </div>
+            <div class="save-bottom">
+              <div id="saveStatusText" class="meta-note">Hedef: ./data/ceviriler1_01.js</div>
+              <div class="save-btns">
+                <button id="importDataBtn" class="btn" type="button">Veri Yükle</button>
+                <input id="dataFileInput" type="file" accept=".js,.json,application/json,text/javascript" hidden />
+                <button id="saveBtn" class="btn" type="button">kaydet</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel table-container" aria-label="Çeviri tablosu">
+      <table class="trans-table" id="transTable">
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="./data/ceviriler1.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = "lugatwiki_theme_v1";
+      const DRAFT_KEY = "lugatwiki_editor1_draft_v1";
+      const SEQ_KEY_PREFIX = "lugatwiki_export_seq_w";
+      const DATA_BASE_PATH = "./data/";
+      const TARGET_CONFIG = {
+        "1": { prefix: "ceviriler1", globalPrefix: "CEVIRILER1" },
+        "2": { prefix: "ceviriler2", globalPrefix: "CEVIRILER2" },
+        "3": { prefix: "ceviriler3", globalPrefix: "CEVIRILER3" },
+        "4": { prefix: "ceviriler4", globalPrefix: "CEVIRILER4" },
+        "5": { prefix: "ceviriler5", globalPrefix: "CEVIRILER5" },
+        "6": { prefix: "ceviriler6", globalPrefix: "CEVIRILER6" }
+      };
+
+      const DEFAULT_LANGS = ["Kurmancî", "Soranî", "Zazakî", "Farisî", "Îngîlîzî", "Tirkî"];
+      const DEFAULT_CATS = ["günlük", "kültür", "edebiyat", "ekonomi", "sağlık", "dilbilim", "matematik", "felsefe", "mantık"];
+
+      let state = {
+        languages: [...DEFAULT_LANGS],
+        categories: [...DEFAULT_CATS],
+        rows: [{ category: DEFAULT_CATS[0], cells: DEFAULT_LANGS.map(() => "") }]
+      };
+
+      const els = {
+        themeBtn: document.getElementById("themeBtn"),
+        langList: document.getElementById("langList"),
+        addLangForm: document.getElementById("addLangForm"),
+        newLangInput: document.getElementById("newLangInput"),
+        deleteLangBtn: document.getElementById("deleteLangBtn"),
+        catList: document.getElementById("catList"),
+        addCatForm: document.getElementById("addCatForm"),
+        newCatInput: document.getElementById("newCatInput"),
+        deleteCatBtn: document.getElementById("deleteCatBtn"),
+        addRowBtn: document.getElementById("addRowBtn"),
+        clearRowsBtn: document.getElementById("clearRowsBtn"),
+        importDataBtn: document.getElementById("importDataBtn"),
+        dataFileInput: document.getElementById("dataFileInput"),
+        saveBtn: document.getElementById("saveBtn"),
+        targetChecks: Array.from(document.querySelectorAll('input[name="saveTarget"]')),
+        rowCountText: document.getElementById("rowCountText"),
+        saveStatusText: document.getElementById("saveStatusText"),
+        tableHead: document.getElementById("tableHead"),
+        tableBody: document.getElementById("tableBody")
+      };
+
+      function findMatchIndex(list, value) {
+        const needle = String(value || "").trim().toLocaleLowerCase("tr");
+        if (!needle) return -1;
+        return list.findIndex((item) => item.toLocaleLowerCase("tr") === needle);
+      }
+
+      function syncDeleteButtons() {
+        els.deleteLangBtn.disabled = findMatchIndex(state.languages, els.newLangInput.value) === -1;
+        els.deleteCatBtn.disabled = findMatchIndex(state.categories, els.newCatInput.value) === -1;
+      }
+
+      function getSelectedTargets() {
+        return els.targetChecks.filter((cb) => cb.checked).map((cb) => cb.value).filter((v) => Boolean(TARGET_CONFIG[v]));
+      }
+
+      function peekSeqNumber(targetId) {
+        try {
+          const current = parseInt(localStorage.getItem(SEQ_KEY_PREFIX + targetId) || "0", 10);
+          return Number.isFinite(current) && current >= 0 ? current + 1 : 1;
+        } catch (err) {
+          return 1;
+        }
+      }
+
+      function nextSeqNumber(targetId) {
+        const next = peekSeqNumber(targetId);
+        try {
+          localStorage.setItem(SEQ_KEY_PREFIX + targetId, String(next));
+        } catch (err) {}
+        return next;
+      }
+
+      function formatPart(num) {
+        return String(num).padStart(2, "0");
+      }
+
+      function updateTargetHint() {
+        const selected = getSelectedTargets();
+        if (!selected.length) {
+          els.saveStatusText.textContent = "Hedef seçin (w1–w6)";
+          return;
+        }
+        els.saveStatusText.textContent =
+          "Hedef: " +
+          selected
+            .map((v) => `${DATA_BASE_PATH}${TARGET_CONFIG[v].prefix}_${formatPart(peekSeqNumber(v))}.js`)
+            .join(", ");
+      }
+
+      function parseDataText(text) {
+        const trimmed = String(text || "").trim();
+        const match = trimmed.match(/window\.[A-Z0-9_]+\s*=\s*([\s\S]*?)\s*;?\s*$/);
+        const jsonPart = match ? match[1] : trimmed;
+        return JSON.parse(jsonPart);
+      }
+
+      function applyImportedPayload(parsed) {
+        if (!parsed || typeof parsed !== "object") return;
+        const langs = Array.isArray(parsed.languages) && parsed.languages.length ? parsed.languages : [...DEFAULT_LANGS];
+        const cats = Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : [...DEFAULT_CATS];
+        let rows = [];
+
+        if (Array.isArray(parsed.rows)) {
+          rows = parsed.rows.map((r) => ({
+            category: r.category || cats[0] || "günlük",
+            cells: langs.map((_, i) => (Array.isArray(r.cells) ? (r.cells[i] || "") : ""))
+          }));
+        } else if (Array.isArray(parsed.entries)) {
+          rows = parsed.entries.map((e) => ({
+            category: e.category || cats[0] || "günlük",
+            cells: langs.map((l) => (e.translations && e.translations[l]) || "")
+          }));
+        }
+
+        state = {
+          languages: langs,
+          categories: cats,
+          rows: rows.length ? rows : [{ category: cats[0], cells: langs.map(() => "") }]
+        };
+      }
+
+      function loadInitialData() {
+        try {
+          const draft = localStorage.getItem(DRAFT_KEY);
+          if (draft) {
+            applyImportedPayload(JSON.parse(draft));
+            return;
+          }
+        } catch (err) {}
+
+        if (window.CEVIRILER1_DATA && (Array.isArray(window.CEVIRILER1_DATA.entries) && window.CEVIRILER1_DATA.entries.length)) {
+          applyImportedPayload(window.CEVIRILER1_DATA);
+        }
+      }
+
+      function saveDraft() {
+        try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (err) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function render() {
+        els.langList.innerHTML = state.languages.map((lang) => `<span class="lang-chip">${escapeHtml(lang)}</span>`).join("");
+        els.catList.innerHTML = state.categories.map((cat) => `<span class="cat-chip">${escapeHtml(cat)}</span>`).join("");
+
+        els.tableHead.innerHTML = `
+          <tr>
+            <th class="row-num-col">#</th>
+            <th class="cat-col">Kategori</th>
+            ${state.languages.map((lang) => `<th>${escapeHtml(lang)}</th>`).join("")}
+          </tr>
+        `;
+
+        if (!state.rows.length) {
+          els.tableBody.innerHTML = `<tr><td colspan="${state.languages.length + 2}" class="empty-msg">Henüz satır yok.</td></tr>`;
+        } else {
+          els.tableBody.innerHTML = state.rows.map((row, rowIdx) => {
+            const catOptions = state.categories
+              .map((cat) => `<option value="${escapeHtml(cat)}" ${row.category === cat ? "selected" : ""}>${escapeHtml(cat)}</option>`)
+              .join("");
+            const cellsHtml = state.languages.map((_, colIdx) => {
+              const val = (row.cells && row.cells[colIdx]) || "";
+              return `<td><textarea class="cell-input" data-row="${rowIdx}" data-col="${colIdx}" placeholder="Metin girin...">${escapeHtml(val)}</textarea></td>`;
+            }).join("");
+            return `<tr><td class="row-num-cell">${rowIdx + 1}</td><td><select class="cat-select" data-row-cat="${rowIdx}">${catOptions}</select></td>${cellsHtml}</tr>`;
+          }).join("");
+        }
+
+        els.rowCountText.textContent = `Satır: ${state.rows.length}`;
+        syncDeleteButtons();
+      }
+
+      function downloadJs(filename, globalName, payload) {
+        const content = `window.${globalName} = ${JSON.stringify(payload, null, 2)};\n`;
+        const blob = new Blob([content], { type: "application/javascript;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      els.addLangForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = els.newLangInput.value.trim();
+        if (!name) return;
+        if (findMatchIndex(state.languages, name) === -1) {
+          state.languages.push(name);
+          state.rows.forEach((row) => row.cells.push(""));
+          saveDraft();
+          render();
+        }
+        els.newLangInput.value = "";
+        syncDeleteButtons();
+      });
+
+      els.newLangInput.addEventListener("input", syncDeleteButtons);
+
+      els.deleteLangBtn.addEventListener("click", () => {
+        const idx = findMatchIndex(state.languages, els.newLangInput.value);
+        if (idx === -1) return;
+        const removed = state.languages[idx];
+        state.languages.splice(idx, 1);
+        state.rows.forEach((row) => row.cells.splice(idx, 1));
+        els.newLangInput.value = "";
+        saveDraft();
+        render();
+        els.saveStatusText.textContent = `Dil silindi (taslak): ${removed}`;
+      });
+
+      els.addCatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = els.newCatInput.value.trim();
+        if (!name) return;
+        if (findMatchIndex(state.categories, name) === -1) {
+          state.categories.push(name);
+          saveDraft();
+          render();
+        }
+        els.newCatInput.value = "";
+        syncDeleteButtons();
+      });
+
+      els.newCatInput.addEventListener("input", syncDeleteButtons);
+
+      els.deleteCatBtn.addEventListener("click", () => {
+        const idx = findMatchIndex(state.categories, els.newCatInput.value);
+        if (idx === -1) return;
+        const removed = state.categories[idx];
+        state.categories.splice(idx, 1);
+        const fallbackCat = state.categories[0] || "";
+        state.rows.forEach((row) => {
+          if (row.category && row.category.toLocaleLowerCase("tr") === removed.toLocaleLowerCase("tr")) row.category = fallbackCat;
+        });
+        els.newCatInput.value = "";
+        saveDraft();
+        render();
+        els.saveStatusText.textContent = `Kategori silindi (taslak): ${removed}`;
+      });
+
+      els.addRowBtn.addEventListener("click", () => {
+        state.rows.push({ category: state.categories[0] || "günlük", cells: state.languages.map(() => "") });
+        saveDraft();
+        render();
+      });
+
+      els.clearRowsBtn.addEventListener("click", () => {
+        const defaultCat = state.categories[0] || "günlük";
+        state.rows = Array.from({ length: 10 }, () => ({
+          category: defaultCat,
+          cells: state.languages.map(() => "")
+        }));
+        saveDraft();
+        render();
+        els.saveStatusText.textContent = "Satırlar temizlendi · 10 boş satır hazırlandı";
+      });
+
+      els.importDataBtn.addEventListener("click", () => els.dataFileInput.click());
+
+      els.dataFileInput.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          applyImportedPayload(parseDataText(await file.text()));
+          saveDraft();
+          render();
+          els.saveStatusText.textContent = `Yüklendi: ${file.name}`;
+        } catch (err) {
+          els.saveStatusText.textContent = "Geçersiz veri dosyası";
+        }
+        e.target.value = "";
+      });
+
+      els.targetChecks.forEach((cb) => cb.addEventListener("change", updateTargetHint));
+
+      els.saveBtn.addEventListener("click", () => {
+        const selectedTargets = getSelectedTargets();
+        if (!selectedTargets.length) {
+          els.saveStatusText.textContent = "En az bir kutu (w1–w6) seçin";
+          return;
+        }
+
+        const nowIso = new Date().toISOString();
+        const entries = state.rows
+          .map((row, idx) => {
+            const translations = {};
+            state.languages.forEach((lang, colIdx) => { translations[lang] = (row.cells[colIdx] || "").trim(); });
+            return { id: idx + 1, category: row.category || state.categories[0] || "günlük", translations };
+          })
+          .filter((entry) => Object.values(entry.translations).some((v) => v.length > 0));
+
+        const files = [];
+        selectedTargets.forEach((targetId) => {
+          const cfg = TARGET_CONFIG[targetId];
+          const part = formatPart(nextSeqNumber(targetId));
+          const fileName = `${cfg.prefix}_${part}.js`;
+          const globalName = `${cfg.globalPrefix}_${part}_DATA`;
+          downloadJs(fileName, globalName, {
+            target: `ceviriler${targetId}.html`,
+            part: Number(part),
+            languages: [...state.languages],
+            categories: [...state.categories],
+            entries,
+            savedAt: nowIso
+          });
+          files.push(DATA_BASE_PATH + fileName);
+        });
+
+        saveDraft();
+        els.saveStatusText.textContent = `İndirildi → ${files.join(", ")} (data/ içine koyun)`;
+      });
+
+      els.tableBody.addEventListener("input", (e) => {
+        const target = e.target;
+        if (!target.classList.contains("cell-input")) return;
+        const r = Number(target.getAttribute("data-row"));
+        const c = Number(target.getAttribute("data-col"));
+        if (state.rows[r]) { state.rows[r].cells[c] = target.value; saveDraft(); }
+      });
+
+      els.tableBody.addEventListener("change", (e) => {
+        const target = e.target;
+        if (!target.classList.contains("cat-select")) return;
+        const r = Number(target.getAttribute("data-row-cat"));
+        if (state.rows[r]) { state.rows[r].category = target.value; saveDraft(); }
+      });
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.body.classList.toggle("dark", isDark);
+        els.themeBtn.textContent = isDark ? "Aydınlık Mod" : "Karanlık Mod";
+        try { localStorage.setItem(THEME_KEY, isDark ? "dark" : "light"); } catch (err) {}
+      }
+
+      els.themeBtn.addEventListener("click", () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark"));
+
+      let savedTheme = "light";
+      try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (err) {}
+      applyTheme(savedTheme);
+      loadInitialData();
+      updateTargetHint();
+      render();
+    })();
+  </script>
+</body>
+</html>
