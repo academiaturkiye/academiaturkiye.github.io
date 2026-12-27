@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çeviriler 1 — LügâtWiki</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #fbfaf7;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e1da;
+      --accent: #0f766e;
+      --radius: 12px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    }
+
+    body.dark {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1e232c;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2a303c;
+      --accent: #2dd4bf;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.55; }
+    input, select, button { font-family: inherit; color: inherit; }
+
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .topbar-inner { max-width: 1680px; margin: 0 auto; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 1.15rem; }
+    .brand-badge { width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: #ffffff; display: grid; place-items: center; font-family: var(--font-serif); font-weight: 700; }
+    body.dark .brand-badge { color: #0b1312; }
+    .nav-links { display: flex; gap: 8px; align-items: center; }
+    .btn { padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); text-decoration: none; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+
+    .container { max-width: 1680px; margin: 24px auto 56px; padding: 0 18px; }
+    .filters { display: grid; grid-template-columns: 240px 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 680px) { .filters { grid-template-columns: 1fr; } }
+
+    .select, .search-input { width: 100%; padding: 10px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-size: 0.94rem; outline: none; }
+    .select:focus, .search-input:focus { border-color: var(--accent); }
+    .summary { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+    .ceviriler-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+    .ceviriler-table th, .ceviriler-table td {
+      padding: 12px 14px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      text-align: left;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+
+    .ceviriler-table th { position: sticky; top: 0; background: var(--surface-2); font-size: 0.9rem; font-weight: 700; border-bottom: 2px solid var(--border); }
+    .ceviriler-table th:last-child, .ceviriler-table td:last-child { border-right: none; }
+    .ceviriler-table tbody tr:last-child td { border-bottom: none; }
+    .ceviriler-table tbody tr:hover td { background: var(--surface-2); }
+    .empty { padding: 36px 20px; text-align: center; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand"><span class="brand-badge">L</span><span>Çeviriler 1</span></a>
+      <div class="nav-links">
+        <a href="editor1.html" class="btn">editor1</a>
+        <a href="index.html" class="btn">Sözlük</a>
+        <button id="themeBtn" class="btn" type="button">Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="filters">
+      <select id="categoryFilter" class="select" aria-label="Kategori seç"><option value="">Tüm Kategoriler</option></select>
+      <input id="searchInput" class="search-input" type="search" placeholder="Kayıtlı çevirilerde ara..." autocomplete="off" />
+    </div>
+    <div id="summaryText" class="summary"></div>
+    <div class="table-wrap">
+      <table class="ceviriler-table" id="cevirilerTable">
+        <colgroup id="tableColgroup"></colgroup>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="./data/ceviriler1.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = "lugatwiki_theme_v1";
+
+      const els = {
+        themeBtn: document.getElementById("themeBtn"),
+        categoryFilter: document.getElementById("categoryFilter"),
+        searchInput: document.getElementById("searchInput"),
+        summaryText: document.getElementById("summaryText"),
+        tableColgroup: document.getElementById("tableColgroup"),
+        tableHead: document.getElementById("tableHead"),
+        tableBody: document.getElementById("tableBody")
+      };
+
+      const parsed = window.CEVIRILER1_DATA || {};
+      const store = {
+        languages: Array.isArray(parsed.languages) ? parsed.languages : [],
+        categories: Array.isArray(parsed.categories) ? parsed.categories : [],
+        entries: Array.isArray(parsed.entries) ? parsed.entries : [],
+        savedAt: parsed.savedAt || ""
+      };
+
+      function escapeHtml(str) {
+        return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function populateCategories() {
+        const current = els.categoryFilter.value;
+        const fromEntries = store.entries.map((e) => e.category).filter(Boolean);
+        const cats = Array.from(new Set([...store.categories, ...fromEntries]));
+        els.categoryFilter.innerHTML = `<option value="">Tüm Kategoriler</option>` +
+          cats.map((c) => `<option value="${escapeHtml(c)}" ${c === current ? "selected" : ""}>${escapeHtml(c)}</option>`).join("");
+      }
+
+      function getLanguages() {
+        if (store.languages.length) return store.languages;
+        const set = new Set();
+        store.entries.forEach((e) => Object.keys(e.translations || {}).forEach((k) => set.add(k)));
+        return Array.from(set);
+      }
+
+      function render() {
+        const langs = getLanguages();
+        const selectedCat = els.categoryFilter.value;
+        const q = els.searchInput.value.trim().toLocaleLowerCase("tr");
+        const colCount = Math.max(1, langs.length);
+
+        document.getElementById("cevirilerTable").style.minWidth = `${colCount * 180}px`;
+        els.tableColgroup.innerHTML = langs.map(() => `<col style="width: ${(100 / colCount).toFixed(4)}%;" />`).join("");
+        els.tableHead.innerHTML = langs.length ? `<tr>${langs.map((lang) => `<th>${escapeHtml(lang)}</th>`).join("")}</tr>` : "";
+
+        const filtered = store.entries.filter((entry) => {
+          if (selectedCat && entry.category !== selectedCat) return false;
+          if (!q) return true;
+          const textBlob = [entry.category, ...Object.entries(entry.translations || {}).flat()].join(" ").toLocaleLowerCase("tr");
+          return textBlob.includes(q);
+        });
+
+        els.summaryText.textContent = `${filtered.length} kayıt gösteriliyor` + (selectedCat ? ` · Kategori: ${selectedCat}` : "");
+
+        if (!filtered.length) {
+          els.tableBody.innerHTML = `<tr><td colspan="${colCount}" class="empty">./data/ceviriler1.js içinde eşleşen kayıt bulunamadı.</td></tr>`;
+          return;
+        }
+
+        els.tableBody.innerHTML = filtered.map((entry) => {
+          const cells = langs.map((lang) => `<td>${escapeHtml((entry.translations && entry.translations[lang]) || "")}</td>`).join("");
+          return `<tr>${cells}</tr>`;
+        }).join("");
+      }
+
+      els.categoryFilter.addEventListener("change", render);
+      els.searchInput.addEventListener("input", render);
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.body.classList.toggle("dark", isDark);
+        els.themeBtn.textContent = isDark ? "Aydınlık Mod" : "Karanlık Mod";
+        try { localStorage.setItem(THEME_KEY, isDark ? "dark" : "light"); } catch (err) {}
+      }
+
+      els.themeBtn.addEventListener("click", () => applyTheme(document.body.classList.contains("dark") ? "light" : "dark"));
+
+      let savedTheme = "light";
+      try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (err) {}
+      applyTheme(savedTheme);
+      populateCategories();
+      render();
+    })();
+  </script>
+</body>
+</html>
